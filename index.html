@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Media Access | Private Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00aff0; 
+            --bg: #030303;
+            --glass: rgba(18, 18, 18, 0.98);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background: var(--bg); color: white; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; overflow-x: hidden; }
+
+        /* Ambient Video Background */
+        .ambient-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; opacity: 0.25; filter: blur(35px); }
+        .ambient-bg video { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Gate Card */
+        .card {
+            width: 100%; max-width: 500px;
+            background: var(--glass);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 35px; padding: 50px 30px;
+            text-align: center; box-shadow: 0 50px 100px rgba(0,0,0,0.9);
+            animation: slideUp 0.8s ease;
+        }
+
+        h1 { font-size: 28px; margin-bottom: 35px; letter-spacing: -1px; }
+
+        /* Choices */
+        .option {
+            background: rgba(255,255,255,0.03);
+            border: 1.5px solid rgba(255,255,255,0.08);
+            border-radius: 22px; padding: 25px;
+            cursor: pointer; transition: 0.3s;
+            text-align: left; margin-bottom: 15px;
+            position: relative;
+        }
+        .option:hover { transform: translateY(-3px); background: rgba(0, 175, 240, 0.05); border-color: var(--primary); }
+        
+        .premium { border-color: var(--primary); background: rgba(0, 175, 240, 0.03); }
+        .badge { background: var(--primary); color: white; padding: 4px 10px; border-radius: 8px; font-size: 10px; font-weight: 800; position: absolute; top: 20px; right: 20px; }
+
+        .option h3 { font-size: 18px; margin-bottom: 4px; color: white; }
+        .option p { font-size: 12px; color: #777; }
+
+        /* Video Section */
+        #player-view { display: none; width: 100%; max-width: 850px; animation: fadeIn 1s ease; }
+        .player-box { width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 25px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); margin: 20px 0; }
+        video { width: 100%; height: 100%; }
+
+        /* Ad Containers */
+        .ad-container { display: flex; justify-content: center; width: 100%; overflow: hidden; }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-bg">
+        <video autoplay loop muted playsinline><source src="https://cdn.videy.co/ZAuQ5WZh1.mp4" type="video/mp4"></video>
+    </div>
+
+    <div class="card" id="gate-card">
+        <h1>Private Access</h1>
+        <div class="option premium" onclick="handleAccess('premium')">
+            <span class="badge">SECURE</span>
+            <h3>Premium Server</h3>
+            <p>Fastest streaming. Ads-free experience.</p>
+        </div>
+        <div class="option" onclick="handleAccess('standard')">
+            <h3>Standard Member</h3>
+            <p>Normal speed. Contains multiple ads.</p>
+        </div>
+        <p style="font-size: 11px; color: #444; margin-top: 20px;">By clicking, you confirm you are 18+ years of age.</p>
+    </div>
+
+    <div id="player-view">
+        <div id="ad-top" class="ad-container"></div>
+
+        <div class="player-box">
+            <video id="v-player" controls poster="https://via.placeholder.com/1280x720/111/111?text=Loading+Media..."><source src="https://cdn.videy.co/ZAuQ5WZh1.mp4" type="video/mp4"></video>
+        </div>
+
+        <div id="ad-bottom" class="ad-container"></div>
+    </div>
+
+    <script>
+        function handleAccess(mode) {
+            const card = document.getElementById('gate-card');
+            card.innerHTML = `<h3 style="margin-bottom:10px;">Verifying Connection...</h3><p style="color:var(--primary); font-size:14px;">Establishing secure tunnel...</p>`;
+
+            if(mode === 'premium') {
+                // Buka redirect di tab baru
+                window.open("https://vowsavageskim.com/uxew973cpz?key=f738358861362dcbdd64a1ed74e31c87", "_blank");
+            }
+
+            // Transisi ke Player
+            setTimeout(() => {
+                card.style.display = 'none';
+                document.getElementById('player-view').style.display = 'block';
+                document.getElementById('v-player').play();
+
+                // Hanya muat iklan jika user pilih Standard
+                if(mode === 'standard') {
+                    renderAds();
+                }
+            }, 3000);
+        }
+
+        function renderAds() {
+            // Render Banner Atas (320x50) menggunakan Iframe Mandiri
+            createAdFrame('ad-top', '9124bcf4564df4faf6ef707be6401549', 50, 320);
+
+            // Render Banner Bawah (300x250) menggunakan Iframe Mandiri
+            createAdFrame('ad-bottom', '5b4daa7833ac46e4889ab941dfdf3807', 250, 300);
+        }
+
+        function createAdFrame(containerId, adKey, adHeight, adWidth) {
+            const container = document.getElementById(containerId);
+            const iframe = document.createElement('iframe');
+            iframe.style.width = adWidth + "px";
+            iframe.style.height = adHeight + "px";
+            iframe.style.border = "none";
+            iframe.style.overflow = "hidden";
+            container.appendChild(iframe);
+
+            const content = `
+                <body style="margin:0; padding:0; display:flex; justify-content:center; align-items:center;">
+                    <script type="text/javascript">
+                        atOptions = { 'key' : '${adKey}', 'format' : 'iframe', 'height' : ${adHeight}, 'width' : ${adWidth}, 'params' : {} };
+                    <\/script>
+                    <script type="text/javascript" src="https://vowsavageskim.com/${adKey}/invoke.js"><\/script>
+                </body>
+            `;
+            iframe.contentWindow.document.open();
+            iframe.contentWindow.document.write(content);
+            iframe.contentWindow.document.close();
+        }
+    </script>
+</body>
+</html>
